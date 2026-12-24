@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta de la familia Navarro</title>
+<meta name="description" content="Tienes una carta de Navidad. Toca el sello para abrirla.">
+<meta name="theme-color" content="#1a0e08">
+<meta name="robots" content="noindex">
+<!-- Vista previa de WhatsApp: al publicar, cambia la ruta por la dirección completa (ver README) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tienes una carta de la familia Navarro">
+<meta property="og:description" content="Toca el sello para abrirla.">
+<meta property="og:url" content="https://chema2701.github.io/carta-navidad/">
+<meta property="og:image" content="https://chema2701.github.io/carta-navidad/img/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preload" href="fuentes/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/sorts-mill-goudy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="escena" id="escena">
+  <div class="mundo" id="mundo" aria-hidden="true">
+    <picture>
+      <source media="(min-aspect-ratio: 9/10)" srcset="img/fondo-h.webp">
+      <img class="fondo" src="img/fondo-v.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="penumbra"></div>
+    <picture>
+      <source media="(min-aspect-ratio: 9/10)" srcset="img/luces-h.webp">
+      <img class="fondo luces" id="luces" src="img/luces-v.webp" alt="">
+    </picture>
+  </div>
+
+  <div class="sobre" id="atras" aria-hidden="true">
+    <img data-pieza="base" src="img/base.webp" alt="">
+    <img data-pieza="solapa-abierta" id="abierta" src="img/solapa-abierta.webp" alt="">
+  </div>
+
+  <div class="atril" id="atril">
+    <div class="carta" id="carta">
+      <div class="sombra" id="sombra"></div>
+      <div class="pliego medio" id="medio"><div class="cara"></div></div>
+      <div class="pliego bajo" id="bajo"><div class="cara"><i></i></div><div class="reverso"><i></i></div></div>
+      <div class="pliego alto" id="alto"><div class="cara"><i></i></div><div class="reverso"><i></i></div></div>
+      <article class="hoja" id="hoja" tabindex="-1" aria-label="Carta de Navidad de la familia Navarro">
+        <div class="oro" aria-hidden="true"><i id="brillo"></i></div>
+        <div class="texto" id="texto">
+          <p class="entrada">Gracias por coincidir y ser parte de nuestra historia.</p>
+          <p>Deseamos que tu vida se llene de amor, luz, salud, abundancia y bendiciones.</p>
+          <p>Que esta Navidad nunca te falten motivos para sonreír, abrazos sinceros y momentos inolvidables junto a las personas que más quieres.</p>
+          <p class="feliz" id="feliz">¡Feliz Navidad!</p>
+          <p class="firma" id="firma"><span>CON CARIÑO Y AGRADECIMIENTO</span><br><strong>Familia Navarro</strong></p>
+        </div>
+      </article>
+    </div>
+    <button class="guardar" id="guardar" type="button">Guardar en el sobre</button>
+  </div>
+
+  <div class="sobre" id="delante" aria-hidden="true">
+    <img data-pieza="bolsillo" src="img/bolsillo.webp" alt="">
+    <div class="fulgor" id="fulgor"></div>
+    <canvas data-pieza="cuadros" id="cuadros"></canvas>
+    <img data-pieza="solapa-cerrada" id="cerrada" src="img/solapa-cerrada.webp" alt="">
+  </div>
+  <div class="sobre" id="lacre" aria-hidden="true">
+    <img data-pieza="selloA" id="selloA" src="img/selloA.webp" alt="">
+    <img data-pieza="selloB" id="selloB" src="img/selloB.webp" alt="">
+    <img data-pieza="sello" id="sello" src="img/sello.webp" alt="">
+    <div class="destello" id="destello"><i></i></div>
+  </div>
+
+  <header class="saludo" id="saludo">
+    <h1 id="titulo">Una carta para ti</h1>
+    <p>de la familia Navarro</p>
+  </header>
+  <p class="pista" id="pista" aria-hidden="true">Toca el sello para abrirla</p>
+  <button class="abrir" id="abrir" type="button" aria-label="Abrir la carta"></button>
+  <canvas class="aire" id="aire" aria-hidden="true"></canvas>
+</main>
+<noscript><style>.atril{visibility:visible!important}.carta{left:50%!important;top:24px!important}.mundo,.sobre,.saludo,.pista,.abrir,.guardar,.pliego,.sombra{display:none!important}.hoja{visibility:visible!important}</style></noscript>
+<script src="js/gsap.min.js"></script>
+<script src="js/carta.js"></script>
+</body>
+</html>
